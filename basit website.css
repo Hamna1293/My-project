@@ -1,0 +1,562 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Open Sans', sans-serif;
+  }
+  
+  /* Top black strip */
+  .upper-header {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+  
+  /* Header */
+  .Header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;           /* ✔️ Vertically center all */
+    background-color: white;
+    padding: 20px 40px;            /* ✔️ Space around header */
+    border-bottom: 1px solid #ccc;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1000;
+    transition: 0.3s ease;
+  }
+  
+  header.shrink {
+    padding: 5px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  
+  /* Header sections */
+  .header-left,
+  .header-center,
+  .header-right {
+    flex: 1;
+    display: flex;
+    align-items: center;           /* ✔️ Vertically align inside blocks */
+    justify-content: center;
+  }
+  
+  /* Right section specific */
+  .header-right {
+    justify-content: flex-end;
+    gap: 20px;
+  }
+  
+  /* Logo image */
+  .logo {
+    max-width: 200px;
+    height: auto;
+    padding-bottom: 0%;
+    margin-bottom: 0%;
+  }
+  
+/* Box for each icon */
+.icon-box {
+    border: 1px solid #bbb;           /* base border */
+    padding: 8px;                     /* spacing inside box */
+    border-radius: 6px;               /* optional: rounded corners */
+    transition: all 0.3s ease;
+    background-color: white;         /* make sure background is clean */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Icon image inside the box */
+  .icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    cursor: pointer;
+  }
+  .icon-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .icon-wrapper .icon {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+  }
+  
+  
+  
+  /* Tooltip Style */
+  .tooltip {
+    position: absolute;
+    bottom: 120%; /* Above the icon */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #222;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+  }
+  
+  /* Show tooltip on hover */
+  .icon-wrapper:hover .tooltip {
+    opacity: 1;
+  }
+  
+  
+  /* Hover effect on icon box */
+  .icon-box:hover {
+    background-color: #f5f5f5;
+    border-color: #999;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+/* Navigation Bar Section */
+.navbar {
+    background-color: #fff;
+    padding: 14px 0;
+    border-bottom: 1px solid #ddd;
+    border-top: 1px solid #ddd;
+    margin-top: 0;
+  }
+  
+  .nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .nav-links li a {
+    text-decoration: none;
+    color: #090808;
+    font-size: 15px;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s ease;
+    font-family: 'Open Sans', sans-serif;
+  }
+  
+  /* Hover underline effect */
+  .nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #070707;
+    transition: width 0.3s ease-in-out;
+  }
+  
+  .nav-links li a:hover {
+    color: #000;
+  }
+  
+  .nav-links li a:hover::after {
+    width: 100%;
+  }
+  
+    
+  .hover-slider {
+    width: 100vw; /* Full screen width */
+    height: 90vh; /* Adjust height as needed */
+    overflow: hidden;
+    position: relative;
+    border: 8px solid #ccc; /* Add border around the slider container */
+    border-radius: 12px;     /* Optional: rounded corners */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
+  }
+  
+  .hover-slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    cursor: pointer;
+  }
+  
+  /* Zoom-out effect on hover */
+  .hover-slider:hover img {
+    transform: scale(0.95); /* Slightly zoom out */
+  }
+  .about-section {
+    width: 100%;
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+  }
+  
+  .about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .about-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #222;
+  }
+  
+  .about-container p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+    padding: 0 10px;
+  }
+  .collection-section {
+    padding: 60px 30px;
+    background: #fff;
+    text-align: center;
+  }
+  
+  .collection-heading {
+    font-size: 32px;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 40px;
+    color: #222;
+  }
+  
+  .collection-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .collection-box {
+    width: 250px;
+    text-decoration: none;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+  
+  .collection-box img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+  }
+  
+  .collection-box:hover img {
+    transform: scale(1.05);
+  }
+  
+  .collection-label {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12px 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'Open Sans', sans-serif;
+  }
+  
+
+  .testimonials {
+    background-color: #f8f8f8;
+    padding: 50px 20px;
+    text-align: center;
+  }
+  
+  .testimonials h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #333;
+  }
+  
+  .testimonial-box {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    padding: 20px;
+    border-left: 4px solid #222;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  }
+  
+  .testimonial-box p {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 10px;
+  }
+  
+  .testimonial-box span {
+    font-style: italic;
+    color: #777;
+  }
+
+  .faq {
+    padding: 50px 20px;
+    background-color: #fff;
+  }
+  
+  .faq h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #222;
+  }
+  
+  .faq-item {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+  }
+  
+  .faq-item h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  
+  .faq-item p {
+    font-size: 15px;
+    color: #555;
+  }
+  .why-choose {
+    background-color: #f2f2f2;
+    padding: 50px 20px;
+    text-align: center;
+  }
+  
+  .why-choose h2 {
+    font-size: 28px;
+    color: #222;
+    margin-bottom: 25px;
+  }
+  
+  .why-list {
+    list-style: none;
+    padding: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .why-list li {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 12px;
+  }
+    
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .site-footer {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    padding: 40px 20px 10px;
+    font-family: 'Open Sans', sans-serif;
+  }
+  
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    gap: 30px;
+  }
+  
+  .footer-about,
+  .footer-links,
+  .footer-contact {
+    flex: 1 1 250px;
+  }
+  
+  .footer-about h4,
+  .footer-links h4,
+  .footer-contact h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+  
+  .footer-about p,
+  .footer-contact p,
+  .footer-links ul {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-links ul li {
+    margin-bottom: 10px;
+  }
+  
+  .footer-links ul li a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+  
+  .footer-links ul li a:hover {
+    text-decoration: underline;
+  }
+  
+
+  
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 13px;
+    border-top: 1px solid #444;
+    margin-top: 30px;
+  }
+  
+
+
+
+
+  
+  .icon-box {
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .tooltip {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 3px 7px;
+    font-size: 12px;
+    border-radius: 3px;
+    display: none;
+  }
+  
+  .icon-box:hover .tooltip {
+    display: block;
+  }
+  
+    
+  #status-msg {
+    margin-top: 10px;
+    font-size: 14px;
+    color: green;
+  }
+
+  
+  
+
+
+  /* -------------- RESPONSIVE DESIGN FOR MOBILE -------------- */
+@media (max-width: 768px) {
+
+    /* Header Section */
+    .Header {
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+  
+    .logo {
+      width: 150px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+  
+    .header-right {
+      flex-direction: row;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+  
+    .icon-box img {
+      width: 24px;
+      height: 24px;
+    }
+  
+    /* Slider */
+    .hover-slider {
+      height: 250px;
+    }
+  
+    /* About Section */
+    .about-container {
+      padding: 30px 15px;
+    }
+  
+    .about-container h2 {
+      font-size: 22px;
+      text-align: center;
+    }
+  
+    .about-container p {
+      font-size: 16px;
+      text-align: justify;
+    }
+  
+    /* Collection Section */
+    .collection-list {
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      gap: 20px;
+    }
+  
+    .collection-item {
+      width: 90%;
+      height: 250px;
+    }
+  
+    .collection-item .label {
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+  
+  }
+  

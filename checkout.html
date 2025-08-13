@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+
+<header class="main-header">
+  <div class="logo-container">
+    <img src="images/maddad llc logo.png" alt="Logo" class="logo" />
+  </div>
+  <nav class="main-nav">
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+<style>
+    /* Header Styles */
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background-color: #fff;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo-container {
+      flex: 1;
+    }
+    
+    .logo {
+      width: 120px; /* Decreased from default */
+      height: auto;
+    }
+    
+    /* Nav Links */
+    .main-nav {
+      flex: 2;
+      text-align: center;
+    }
+    
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: inline-flex;
+      gap: 30px;
+    }
+    
+    .nav-links li a {
+      text-decoration: none;
+      color: black;
+      font-size: 18px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-links li a:hover {
+      color: #007BFF;
+    }
+    
+    /* Responsive: Mobile */
+    @media screen and (max-width: 768px) {
+      .main-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px 20px;
+      }
+    
+      .main-nav {
+        flex: unset;
+        width: 100%;
+        margin-top: 10px;
+      }
+    
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+    </style>
+
+<main class="checkout-container">
+  <h2>Checkout</h2>
+  <form action="https://script.google.com/macros/s/AKfycbyCIw-EhgwSc9OAJ2qvJHtZQ80OwUgP9uEvZd_3ujCMiBLv_q7LeZeJTCUxzPEq4qZmWQ/exec" ; id="Checkout-form">
+    <input type="text" name="name" placeholder="Full Name" required />
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="text" name="phone" placeholder="Phone Number" required /> <!-- New -->
+    <input type="text" name="address" placeholder="Address" required />
+    <button type="submit">Place Order</button>
+  </form>
+  
+  
+  
+</main>
+
+<script src="checkout.js"></script>
+</body>
+</html>

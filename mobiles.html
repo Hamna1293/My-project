@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container">
+          <img src="images/maddad llc logo.png" alt="Maddad LLC" class="site-logo">
+        </div>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </nav>
+        
+      </header>
+    
+      <style>
+        /* === Header Styling for Maddad LLC === */
+    
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 15px 30px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .logo-container {
+      flex: 1;
+    }
+    
+    .site-logo {
+      max-height: 60px;
+      width: auto;
+    }
+    
+    .main-nav {
+      flex: 2;
+    }
+    
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .main-nav ul li a {
+      text-decoration: none;
+      color: black;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+    
+    .main-nav ul li a:hover,
+    .main-nav ul li a.active {
+      color: #0077cc;
+      text-decoration: underline;
+    }
+    
+    
+    
+    /* Responsive for smaller screens */
+    @media (max-width: 768px) {
+      .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+      }
+    
+      .main-nav ul {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 10px;
+      }
+    
+      
+    }
+    
+      </style> 
+
+<main class="product-grid-container">
+    <div class="product-grid">
+  
+      <!-- Product ID 28 -->
+      <a href="product.html?id=28" class="product-card">
+        <div class="product-image">
+          <img src="images/phone-screen protector.png" alt="Screen Protector" class="primary">
+        </div>
+        <div class="product-info">
+          <h3>Screen Protector</h3>
+          <p>$5.00</p>
+        </div>
+      </a>
+  
+      <!-- Product ID 29 -->
+      <a href="product.html?id=29" class="product-card">
+        <div class="product-image">
+          <img src="images/phone-charging cable.png" alt="Charging Cable" class="primary">
+        </div>
+        <div class="product-info">
+          <h3>Charging Cable</h3>
+          <p>$10.00</p>
+        </div>
+      </a>
+  
+      <!-- Product ID 30 -->
+      <a href="product.html?id=30" class="product-card">
+        <div class="product-image">
+          <img src="images/phone-magnetic cellphone holder1.png" alt="Magnetic Cellphone Holder" class="primary">
+          <img src="images/phone-magnetic cellphone holder2.png" alt="Magnetic Cellphone Holder" class="secondary">
+        </div>
+        <div class="product-info">
+          <h3>Magnetic Cellphone Holder</h3>
+          <p>$15.00</p>
+        </div>
+      </a>
+  
+      <!-- Product ID 31 -->
+      <a href="product.html?id=31" class="product-card">
+        <div class="product-image">
+          <img src="images/phone-protector.png" alt="Phone Protector" class="primary">
+          <button class="slider-btn prev">&#10094;</button>
+        <button class="slider-btn next">&#10095;</button>
+        </div>
+        <div class="product-info">
+          <h3>Phone Protector</h3>
+          <p>$10.00</p>
+        </div>
+      </a>
+  
+      <!-- Product ID 32 -->
+      <a href="product.html?id=32" class="product-card">
+        <div class="product-image">
+          <img src="images/phone-Rechargeable Light.png" alt="Rechargeable Phone Light" class="primary">
+        </div>
+        <div class="product-info">
+          <h3>Rechargeable Phone Light</h3>
+          <p>$20.00</p>
+        </div>
+      </a>
+  
+    </div>
+  </main>
+  <script src="product-data.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const grid = document.getElementById("productGrid");
+
+    // Filter only Mobile category products
+    const mobileProducts = products.filter(p => p.category === "Mobile");
+
+    mobileProducts.forEach(product => {
+      const productCard = document.createElement("a");
+      productCard.href = `product.html?id=${product.id}`;
+      productCard.className = "product-card";
+
+      let imagesHTML = '';
+      if (product.images.length === 2) {
+        imagesHTML = `
+          <img src="${product.images[0]}" alt="${product.name}" class="primary">
+          <img src="${product.images[1]}" alt="${product.name}" class="secondary">
+        `;
+      } else {
+        imagesHTML = `<img src="${product.images[0]}" alt="${product.name}" class="primary">`;
+      }
+
+      productCard.innerHTML = `
+        <div class="product-image">${imagesHTML}</div>
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <p>${product.price}</p>
+        </div>
+      `;
+
+      grid.appendChild(productCard);
+    });
+
+   
+  });
+</script>
+
+</body>
+</html>

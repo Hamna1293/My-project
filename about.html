@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - Maddad LLC</title>
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container">
+          <img src="images/maddad llc logo.png" alt="Logo" class="logo">
+        </div>
+        <nav class="main-nav">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </header>
+      <style>
+      /* Header Styles */
+      .main-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px;
+        background-color: #fff;
+        flex-wrap: wrap;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      .logo-container {
+        flex: 1;
+      }
+      
+      .logo {
+        max-height: 60px;
+        width: auto;
+      }
+      
+      /* Nav Links */
+      .main-nav {
+        flex: 2;
+        text-align: center;
+      }
+      
+      .nav-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: inline-flex;
+        gap: 30px;
+      }
+      
+      .nav-links li a {
+        text-decoration: none;
+        color: black;
+        font-size: 18px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+      
+      .nav-links li a:hover {
+        color: #007BFF;
+      }
+      
+      /* Responsive: Mobile */
+      @media screen and (max-width: 768px) {
+        .main-header {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          padding: 10px 20px;
+        }
+      
+        .main-nav {
+          flex: unset;
+          width: 100%;
+          margin-top: 10px;
+        }
+      
+        .nav-links {
+          flex-direction: column;
+          gap: 15px;
+        }
+      }
+      </style>
+    
+  <div class="about-header">
+    <h2>About Us</h2>
+  </div>
+
+  <div class="about-section">
+    <p>
+      At <strong>Maddad LLC</strong>, we believe in more than just selling gadgets — we believe in empowering lifestyles. Our journey began with a mission to bridge the gap between people and premium tech by offering exceptional devices at accessible prices.
+    </p>
+    <p>
+      Whether you're looking for cutting-edge smartphones, powerful laptops, crystal-clear audio gear, or smart accessories, we ensure every product meets the highest standards of quality and performance.
+    </p>
+    <p>
+      What sets us apart? Our dedication to customer satisfaction, our eye for innovation, and our passion for technology. Every device we offer is hand-picked and backed by trusted service — because you deserve nothing less.
+    </p>
+    <p>
+      Join thousands of happy customers who have made Maddad LLC their go-to destination for smart, stylish, and reliable technology.
+    </p>
+  </div>
+</body>
+</html>

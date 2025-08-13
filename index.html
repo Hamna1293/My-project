@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maddad LLC</title>
+
+  <!-- Fonts and CSS -->
+  <link rel="stylesheet" href="basit website.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="search.html">
+ <link rel="stylesheet" href="home.html">
+ <link rel="stylesheet" href="contact.html">
+ <link rel="stylesheet" href="about.html">
+ <link rel="stylesheet" href="camera-photo.html">
+ <link rel="stylesheet" href="product.html">
+ <link rel="stylesheet" href="cart.html">
+ <link rel="stylesheet" href="checkout.html">
+ <link rel="stylesheet" href="basit websiite.js">
+ <link rel="stylesheet" href="signup.html">
+
+</head>
+
+
+<body>
+
+  <!-- Signup Popup -->
+<div id="signup-popup" class="popup-overlay">
+  <form id="signup-form" class="popup-form">
+    <h2>Create an Account</h2>
+    <input type="text" id="name" placeholder="Full Name" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <button type="submit">Sign Up</button>
+  </form>
+</div>
+<style>
+  .popup-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.popup-overlay.active {
+  display: flex;
+}
+
+.popup-form {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.popup-form input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.popup-form button {
+  padding: 12px;
+  font-size: 18px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.popup-form button:hover {
+  background-color: #0056b3;
+}
+
+</style>
+
+ 
+
+  <!-- Top bar -->
+  <div class="upper-header">
+    <p>Free shipping and returns!</p>
+  </div>
+
+  <!-- Header with logo and icons -->
+  <header class="Header">
+    
+    <!-- Empty left section for spacing -->
+    <div class="header-left"></div>
+
+    <!-- Center logo -->
+    <div class="header-center">
+      <img src="images/maddad llc logo.png" alt="Maddad LLC Logo" class="logo">
+    </div>
+
+    <!-- Right icons -->
+    <div class="header-right">
+        
+          
+          <a href="signup.html">
+            <div class="icon-box">
+              <div class="icon-wrapper">
+                <img src="images/person logo.png" alt="Login" class="icon user-icon">
+                <span class="tooltip">Sign up</span>
+              </div>
+            </div>
+          </a>
+          
+          
+          <a href="cart.html">
+            <div class="icon-box">
+              <div class="icon-wrapper">
+                <img src="images/add to cart logo.png" alt="Cart" class="icon cart-icon">
+                <span class="tooltip">Cart</span>
+              </div>
+            </div>
+          </a>
+          
+           
+  
+  </header>
+
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="camera-photo.html">Cameras</a></li>
+      <li><a href="mobiles.html">Phone accessories</a></li>
+      <li><a href="laptops.html">Laptops</a></li>
+      <li><a href="audio.html">Headphones</a></li>
+      
+
+    </ul>
+  </nav>
+
+  <h2 id="backend-message" style="text-align:center; margin: 20px 0; color: #333;"></h2>
+
+  
+  <div class="hover-slider" onmouseenter="startSlide()" onmouseleave="resetSlide()">
+    <img id="slideImage" src="images/new laptops .png" alt="Slider Image">
+  </div>
+  
+  <script src="slider.js"></script>
+
+
+  <section class="about-section">
+    <div class="about-container">
+      <h2>About Maddad LLC</h2>
+      <p>
+        At <strong>Maddad LLC</strong>, we believe in blending innovation with quality to bring you the finest accessories that define elegance and functionality. Rooted in excellence and driven by creativity, our mission is to provide our customers with products that enhance their lifestyle and reflect their personality. Whether it's a modern gadget or a classic accessory, our curated collection ensures unmatched value and satisfaction. Join us on a journey where design meets durability — and your needs come first.
+      </p>
+    </div>
+    <section class="collection-section">
+        <h2 class="collection-heading">Shop by Category</h2>
+        <div class="collection-row">
+      
+          <a href="laptops.html" class="collection-box">
+            <img src="images/laptop and computers.png" alt="Laptops">
+            <div class="collection-label">Laptops</div>
+          </a>
+      
+          <a href="mobiles.html" class="collection-box">
+            <img src="images/tablet and mobile.png" alt="Mobiles">
+            <div class="collection-label">Phone accessories </div>
+          </a>
+      
+          <a href="audio.html" class="collection-box">
+            <img src="images/audio devices.png" alt="Audio">
+            <div class="collection-label">Audio Devices</div>
+          </a>
+      
+          <a href="camera-photo.html" class="collection-box">
+            <img src="images/camera.png" alt="Cameras">
+            <div class="collection-label">Cameras</div>
+          </a>
+      
+        </div>
+      </section>
+      
+      
+   
+      
+
+
+  
+
+      
+      
+    
+  
+  <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-box">
+      <p>"Best service and quality. I love Maddad LLC!"</p>
+      <span>- Anna from Los Angeles</span>
+    </div>
+    <div class="testimonial-box">
+      <p>"Affordable and fast shipping. Highly recommend!"</p>
+      <span>- John from Houston</span>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h4>🕒 What is the delivery time?</h4>
+      <p>We deliver across USA in 5–7 working days.</p>
+    </div>
+    <div class="faq-item">
+      <h4>↩️ Do you offer returns?</h4>
+      <p>Yes! We offer 7-day easy returns on all orders.</p>
+    </div>
+  </section>
+
+  <section class="why-choose">
+    <h2>Why Maddad LLC?</h2>
+    <ul class="why-list">
+      <li>✅ Fast Delivery All Over USA</li>
+      <li>✅ Original & Verified Products</li>
+      <li>✅ 7-Day Easy Returns</li>
+      <li>✅ Friendly Customer Support</li>
+    </ul>
+  </section>
+  
+  
+
+
+  
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h4>Maddad LLC</h4>
+        <p>Your trusted source for tech devices and accessories. We deliver quality, style, and performance — right to your doorstep.</p>
+      </div>
+  
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>Email: support@maddadllc.com</p>
+        <p>Phone: +1(860)795-4134</p>
+      
+      </div>
+    </div>
+  
+    <div class="footer-bottom">
+      <p>&copy; 2025 Maddad LLC. All Rights Reserved.</p>
+    </div>
+  </footer>
+  
+
+
+
+ 
+  <script>
+    window.addEventListener("scroll", function () {
+      const header = document.querySelector("header");
+      header.classList.toggle("shrink", window.scrollY > 50);
+    });
+  </script>
+  
+  
+  
+  <script src="script.js"></script>
+
+
+  <script src="product-data.js"></script>
+  <script>
+    function handleHomeSearch() {
+      const query = document.getElementById("searchInput").value.trim();
+      if (query !== "") {
+        localStorage.setItem("searchQuery", query.toLowerCase());
+        window.location.href = "camera-photo.html";
+      }
+    }
+  </script>
+  
+<!-- Sign-Up Modal -->
+<div id="signupModal" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+">
+  <div style="
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  ">
+    <h2 style="text-align:center; margin-bottom: 20px;">Sign Up</h2>
+    <input type="text" id="signupName" placeholder="Your Name" style="width: 100%; margin-bottom: 10px; padding: 8px;" required>
+    <input type="email" id="signupEmail" placeholder="Your Email" style="width: 100%; margin-bottom: 10px; padding: 8px;" required>
+    <input type="password" id="signupPassword" placeholder="Your Password" style="width: 100%; margin-bottom: 10px; padding: 8px;" required>
+    <button onclick="handleSignup()" style="width: 100%; padding: 10px;">Submit</button>
+  </div>
+</div>
+
+<script>
+  // Show modal if not signed up
+  window.onload = function () {
+    const signedUp = localStorage.getItem("signedUp");
+    if (signedUp) {
+      document.getElementById("signupModal").style.display = "none";
+    }
+  }
+
+  function handleSignup() {
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    if (name === "" || email === "" || password === "") {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    // Save user data in localStorage
+    localStorage.setItem("signedUp", "true");
+    localStorage.setItem("signupName", name);
+    localStorage.setItem("signupEmail", email);
+    localStorage.setItem("signupPassword", password);
+
+    // Hide modal
+    document.getElementById("signupModal").style.display = "none";
+    alert("Welcome, " + name + "! You have successfully signed up.");
+  }
+</script>
+
+<script>
+  fetch('/api/hello')
+    .then(res => res.json())
+    .then(data => {
+      console.log('Backend message:', data.message);
+      // You can use this data in JS later if you want, no visible changes
+    })
+    .catch(err => console.error('Error fetching backend message:', err));
+</script>
+
+
+
+</body>
+</html>

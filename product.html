@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="product.css">
+  <link rel="stylesheet" href="search.html">
+  <link rel="stylesheet" href="cart.html">
+  <link rel="stylesheet" href="checkout.html">
+  <link rel="stylesheet" href="audio.html">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="logo-container">
+    <img src="images/maddad llc logo.png" alt="Maddad LLC" class="site-logo">
+  </div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .logo-container {
+    flex: 1;
+  }
+
+  .site-logo {
+    max-height: 60px;
+    width: auto;
+  }
+
+  .main-nav {
+    flex: 2;
+  }
+
+  .main-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .main-nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s ease;
+  }
+
+  .main-nav ul li a:hover,
+  .main-nav ul li a.active {
+    color: #0077cc;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .main-header {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 15px;
+    }
+
+    .main-nav ul {
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .search-box {
+      justify-content: center;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+    }
+  }
+
+  /* ===== Image Slider CSS ===== */
+  .product-images-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .product-images-slider img {
+    max-width: 300px;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+
+  .slider-btn {
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+
+  .slider-btn:hover {
+    background-color: #333;
+  }
+</style>
+
+<div class="product-container" id="product-detail">
+  <!-- Product info will load here -->
+</div>
+
+<div class="product-detail-container">
+  <div class="product-images" id="productImages"></div>
+  <div class="product-info">
+    <h1 id="productName"></h1>
+    <p id="productPrice"></p>
+    <button onclick="addToCart()">Add to Cart</button>
+  </div>
+</div>
+
+<script src="product-data.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'));
+  const product = productData.find(p => p.id === id);
+
+  if (product) {
+    const container = document.getElementById("product-detail");
+    container.innerHTML = `
+      <div class="product-images-slider">
+        <button class="slider-btn" onclick="prevImage()">❮</button>
+        <img id="mainProductImage" src="${product.images[0]}" alt="${product.name}" />
+        <button class="slider-btn" onclick="nextImage()">❯</button>
+      </div>
+      <div class="product-info">
+        <h1>${product.name}</h1>
+        <p class="price">${product.price}</p>
+        <p>High-quality tech product from Maddad LLC. Customer-loved, best-performing item.</p>
+        <label for="qty">Quantity:</label>
+        <input type="number" id="qty" value="1" min="1">
+        <button onclick="addToCart(${product.id})">Add to Cart</button>
+      </div>
+    `;
+  }
+
+  function addToCart(id) {
+    const qty = parseInt(document.getElementById("qty").value);
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      cart.push({ id, qty });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart!");
+  }
+
+  // ==== Image Slider Logic ====
+  let currentIndex = 0;
+  function updateImageSlider(images) {
+    const imageElement = document.getElementById("mainProductImage");
+    imageElement.src = images[currentIndex];
+  }
+
+  function prevImage() {
+    if (product && product.images.length > 0) {
+      currentIndex = (currentIndex - 1 + product.images.length) % product.images.length;
+      updateImageSlider(product.images);
+    }
+  }
+
+  function nextImage() {
+    if (product && product.images.length > 0) {
+      currentIndex = (currentIndex + 1) % product.images.length;
+      updateImageSlider(product.images);
+    }
+  }
+</script>
+
+<script src="product-detail.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const searchQuery = localStorage.getItem("searchQuery");
+    if (searchQuery) {
+      const allProducts = document.querySelectorAll(".product-card");
+      let found = false;
+
+      allProducts.forEach((card) => {
+        const title = card.querySelector(".product-title").textContent.toLowerCase();
+        if (title.includes(searchQuery)) {
+          card.style.display = "block";
+          found = true;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (!found) {
+        document.querySelector(".product-grid").innerHTML = "<p>No products found.</p>";
+      }
+
+      localStorage.removeItem("searchQuery");
+    }
+  });
+</script>
+
+<script src="products.js"></script>
+<script src="product-data.js"></script>
+
+</body>
+</html>

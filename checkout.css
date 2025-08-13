@@ -1,0 +1,89 @@
+/* ==== General Styles ==== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    color: #000;
+    margin: 0;
+    padding: 0;
+  }
+  
+  h2 {
+    text-align: center;
+    margin-top: 40px;
+    color: #333;
+  }
+  
+  /* ==== Checkout Form Container ==== */
+  .checkout-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* ==== Form Fields ==== */
+  .checkout-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  
+  .checkout-container input,
+  .checkout-container select,
+  .checkout-container textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+  }
+  
+  .checkout-container input:focus,
+  .checkout-container select:focus,
+  .checkout-container textarea:focus {
+    outline: none;
+    border-color: #444;
+  }
+  
+  /* ==== Submit Button ==== */
+  .checkout-container button {
+    width: 100%;
+    padding: 14px;
+    background-color: #000;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .checkout-container button:hover {
+    background-color: #444;
+  }
+  
+  /* ==== Success Message ==== */
+  .success-message {
+    text-align: center;
+    color: green;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+  
+  /* ==== Responsive Design ==== */
+  @media screen and (max-width: 768px) {
+    .checkout-container {
+      margin: 20px;
+      padding: 20px;
+    }
+  
+    .checkout-container button {
+      font-size: 16px;
+    }
+  }
+  

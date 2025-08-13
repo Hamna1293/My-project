@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fafafa;
+    color: #333;
+  }
+  
+  /* Stylish Header Section */
+  .about-header {
+    background: linear-gradient(to right, #1f1c2c, #928dab); /* Gradient background */
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+  }
+  
+  .about-header h2 {
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 1px;
+    position: relative;
+  }
+  
+  .about-header h2::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background-color: #d4af37;
+    display: block;
+    margin: 15px auto 0;
+    border-radius: 2px;
+  }
+  
+  /* About Section Styling */
+  .about-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 40px 30px;
+    background-color: #ffffff;
+    border-left: 5px solid #d4af37;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #444;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .about-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+  
+  .about-section p {
+    margin-bottom: 20px;
+  }
+  
